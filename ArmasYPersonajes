@@ -1,0 +1,40 @@
+class Arma:
+    def __init__(self ,nombre ,damage):
+        self.nombre = nombre
+        self.damage = damage
+
+    def atacar(self):
+        print(f"El arma {self.nombre} hace un daño de {self.damage}")
+        return self.damage
+
+
+    #Tipos de armas
+espada = Arma('Espada', 120)
+arco = Arma('Arco',100)
+hacha = Arma("Hacha",150)
+baston_magico = Arma("Baston", 80)
+
+#----------------------------------------------------------------------------
+
+class Personaje:
+    def __init__(self ,nombre ,vida,arma):
+        self.nombre = nombre
+        self.vida = vida
+        self.arma = arma
+
+    def mostrar_stats(self):
+        print(f"Nombre: {self.nombre}")
+        print(f"Vida: {self.vida}")
+        print(f"Arma: {self.arma.nombre} Daño: {self.arma.damage}")
+
+    def atacar(self):
+        return self.arma.atacar()
+
+jugador_1 = Personaje("Angel",100, hacha)
+#jugador_1.mostrar_stats()
+jugador_1.atacar()
+print(jugador_1.atacar())
+
+
+jugador_2 = Personaje("Tony", 80, baston_magico)
+jugador_2.mostrar_stats()
